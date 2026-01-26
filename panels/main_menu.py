@@ -231,6 +231,19 @@ class Panel(MenuPanel):
             return False
 
         devname = device.split()[1] if len(device.split()) > 1 else device
+
+        # 特殊处理常见设备的翻译
+        device_translations = {
+            "chamber_heater": _("Chamber Heater"),
+        }
+        
+        # 如果设备名在翻译字典中，使用翻译
+        if devname in device_translations:
+            devname = device_translations[devname]
+        else:
+            # 否则尝试翻译
+            devname = _(devname)
+
         # Support for hiding devices by name
         if devname.startswith("_"):
             return False
@@ -251,6 +264,7 @@ class Panel(MenuPanel):
         elif device.startswith("heater_generic"):
             self.h += 1
             image = "heater"
+            # devname = _("Chamber Heater")
             class_name = f"graph_label_sensor_{self.h}"
             dev_type = "sensor"
         elif device.startswith("temperature_fan"):

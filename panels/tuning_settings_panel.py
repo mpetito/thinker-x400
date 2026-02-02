@@ -69,10 +69,10 @@ class Panel(ScreenPanel):
         self.current_probe_count_label.set_text(new_text)
 
     def _confirm_action(self, widget, grid_size):
-        text = _("Are you sure you want to set the grid to {grid_size}?\n\nA Klipper firmware restart is required.").format(grid_size=grid_size)
+        text = _("Change grid size to {grid_size}?\n\nKlipper will automatically restart after confirmation").format(grid_size=grid_size)
         
         buttons = [
-            {"name": _("Continue"), "response": Gtk.ResponseType.OK},
+            {"name": _("Confirm"), "response": Gtk.ResponseType.OK},
             {"name": _("Cancel"), "response": Gtk.ResponseType.CANCEL}
         ]
 
@@ -86,7 +86,7 @@ class Panel(ScreenPanel):
         label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
 
         self.confirm_dialog = self._gtk.Dialog(self._screen, buttons, label, self._on_confirm_response, grid_size)
-        self.confirm_dialog.set_title(_("Confirmation"))
+        self.confirm_dialog.set_title(_("Change Grid Size"))
 
     def _on_confirm_response(self, dialog, response_id, grid_size):
         self._gtk.remove_dialog(dialog)
@@ -98,19 +98,16 @@ class Panel(ScreenPanel):
             with open(PRINTER_CFG_PATH, 'r') as f:
                 for line in f:
                     line = line.strip()
-                    if "[include EECAN.cfg]" in line:	
-                        logging.info(_("Found active config: EECAN.cfg"))	
+                    if "[include EECAN.cfg]" in line:    
                         return "EECAN.cfg"
                     if "[include EECAN1_350.cfg]" in line:
-                        logging.info(_("Found active config: EECAN1_350.cfg"))
                         return "EECAN1_350.cfg"
                     if "[include EECAN1_300.cfg]" in line:
-                        logging.info(_("Found active config: EECAN1_300.cfg"))
                         return "EECAN1_300.cfg"
             return None
         except FileNotFoundError:
             logging.error(f"Main config file not found: {PRINTER_CFG_PATH}")
-            self._screen.show_popup_message(_("Error: printer.cfg not found."), level=2, timeout=5)
+            self._screen.show_popup_message(_("Error: printer.cfg not found"), level=2, timeout=5)
             return None
 
     def _get_current_probe_count(self):
@@ -132,9 +129,7 @@ class Panel(ScreenPanel):
                     if match:
                         count1 = match.group(1)
                         count2 = match.group(2)
-                        logging.info(f"Found probe_count: {count1}, {count2} in {target_filename}")
                         return f"{count1}x{count2}"
-            logging.warning(f"probe_count not found in {target_filename}")
             return _("Not Set")
         except Exception as e:
             logging.error(f"Error reading probe_count from {target_config_path}: {e}")
@@ -144,47 +139,92 @@ class Panel(ScreenPanel):
         target_filename = self._get_active_config_file()
         if not target_filename:
             logging.error("Could not determine the active EECAN config file from printer.cfg.")
-            self._screen.show_popup_message(_("Error: Active config not found in printer.cfg."), level=2, timeout=5)
+            self._screen.show_popup_message(_("Error: Active config not found in printer.cfg"), level=2, timeout=5)
             return
             
         target_config_path = os.path.join(CONFIG_DIR, target_filename)
-        logging.info(f"Attempting to set probe_count to {grid_size} in {target_config_path}")
 
         try:
             if not os.path.exists(target_config_path):
                 logging.error(f"Target config file does not exist: {target_config_path}")
-                self._screen.show_popup_message(_("Error: Target config file does not exist."), level=2, timeout=5)
+                self._screen.show_popup_message(_("Error: Target config file does not exist"), level=2, timeout=5)
                 return
 
             count = grid_size.split('x')[0]
             sed_command = f"s/^probe_count:.*/probe_count: {count}, {count}/"
             command_list = ["sed", "-i", sed_command, target_config_path]
             
-            logging.info(f"Executing command: {' '.join(command_list)}")
             subprocess.run(command_list, capture_output=True, text=True, check=True)
 
             os.system("sync")
-            logging.info(f"Sync command executed after updating {target_filename}.")
-            logging.info(f"Successfully updated {target_filename}.")
             
-            self._update_grid_size_label()
-            
-            success_message = _("Probe count in {filename} set to {size}.\n\nA Klipper firmware restart is required.").format(
-                filename=target_filename,
-                size=grid_size
+            # 显示重启消息
+            self._screen.show_popup_message(
+                _("Grid size changed to '{size}' Restarting Klipper...").format(size=grid_size),
+                level=1,
+                timeout=3
             )
-
-            self._screen.show_popup_message(success_message, level=1, timeout=2)
+            
+            # 延迟1秒后重启Klipper
+            GLib.timeout_add(1000, self._restart_klipper)
 
         except subprocess.CalledProcessError as e:
-            logging.error(f"Failed to execute sed command on {target_filename}. Stderr: {e.stderr}")
-            self._screen.show_popup_message(_("Error: Failed to update config file."), level=2, timeout=5)
+            logging.error(f"Failed to execute sed command: {e.stderr}")
+            self._screen.show_popup_message(_("Error: Failed to update config file"), level=2, timeout=5)
         except Exception as e:
             logging.error(f"An unexpected error occurred: {e}")
-            self._screen.show_popup_message(_("Error: An unknown error occurred."), level=2, timeout=5)
+            self._screen.show_popup_message(_("Error: An unknown error occurred"), level=2, timeout=5)
+
+    def _restart_klipper(self):
+        """重启Klipper服务"""
+        logging.info("Restarting Klipper service...")
+        
+        try:
+            # 使用Moonraker API重启Klipper
+            self._screen._ws.send_method(
+                "machine.services.restart",
+                {"service": "klipper"}
+            )
+            # 连接断开是正常的，KlipperScreen会自动重新连接
+            logging.info("Klipper restart command sent. KlipperScreen will automatically reconnect.")
+            
+        except Exception as e:
+            logging.error(f"Error calling Moonraker API: {e}")
+            # 如果API失败，尝试使用systemctl命令
+            self._restart_klipper_systemd()
+        
+        return False
+
+    def _restart_klipper_systemd(self):
+        """使用systemctl命令重启Klipper"""
+        try:
+            result = subprocess.run(
+                ["sudo", "systemctl", "restart", "klipper"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+            
+            if result.returncode == 0:
+                logging.info("Klipper restart via systemctl successful")
+            else:
+                logging.error(f"systemctl restart failed: {result.stderr}")
+                self._screen.show_popup_message(
+                    _("Failed to restart Klipper. Please restart manually."),
+                    level=2,
+                    timeout=5
+                )
+        except Exception as e:
+            logging.error(f"Error restarting via systemctl: {e}")
+            self._screen.show_popup_message(
+                _("Error restarting Klipper. Please restart manually."),
+                level=2,
+                timeout=5
+            )
 
     def activate(self):
-        pass
+        # 每次激活面板时更新网格大小显示
+        self._update_grid_size_label()
 
     def on_back(self):
         self._screen.remove_panel(self)

@@ -286,6 +286,19 @@ class Panel(ScreenPanel):
             return False
 
         devname = device.split()[1] if len(device.split()) > 1 else device
+
+        # 特殊处理常见设备的翻译
+        device_translations = {
+            "chamber_heater": _("Chamber Heater"),
+        }
+        
+        # 如果设备名在翻译字典中，使用翻译
+        if devname in device_translations:
+            devname = device_translations[devname]
+        else:
+            # 否则尝试翻译
+            devname = _(devname)
+
         # Support for hiding devices by name
         if devname.startswith("_"):
             return False
@@ -296,10 +309,11 @@ class Panel(ScreenPanel):
             else:
                 image = "extruder"
             class_name = f"graph_label_{device}"
+            devname = _("Extruder")
             dev_type = "extruder"
         elif device == "heater_bed":
             image = "bed"
-            devname = "Heater Bed"
+            devname = _("Heater Bed")
             class_name = "graph_label_heater_bed"
             dev_type = "bed"
         elif device.startswith("heater_generic"):

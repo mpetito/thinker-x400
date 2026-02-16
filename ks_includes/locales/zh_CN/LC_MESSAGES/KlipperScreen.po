@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: KlipperScreen\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-07-02 16:32-0300\n"
-"PO-Revision-Date: 2023-08-03 17:57+0800\n"
+"PO-Revision-Date: 2026-01-26 14:18+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -16,11 +16,233 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.8\n"
 
 #, python-format
+msgid ""
+"Change grid size to {grid_size}?\n"
+"\n"
+"Klipper will automatically restart after confirmation"
+msgstr ""
+"更改网格尺寸为{grid_size}？\n"
+"\n"
+"确认后Klipper将自动重启"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Change Grid Size"
+msgstr "更改网格大小"
+
+msgid "Error: Active config not found in printer.cfg"
+msgstr "错误：在 printer.cfg 中未找到配置"
+
+msgid "Error: Target config file does not exist"
+msgstr "错误：目标配置文件不存在"
+
+msgid "Grid size changed to '{size}' Restarting Klipper..."
+msgstr "网格尺寸已更改为'{size}'正在重启Klipper..."
+
+msgid "Error: Failed to update config file"
+msgstr "错误：更新配置文件失败"
+
+msgid "Error: An unknown error occurred"
+msgstr "错误：发生未知错误"
+
+msgid ""
+"You have unsaved modifications for profile '{profile}'\n"
+"\n"
+"Loading a different profile will discard these changes\n"
+"\n"
+"Continue?"
+msgstr ""
+"配置文件 '{profile}' 有未保存的修改\n"
+"\n"
+"加载其他配置文件将丢弃这些更改\n"
+"\n"
+"继续吗？"
+
+msgid "Load Anyway"
+msgstr "仍然加载"
+
+msgid "Unsaved Changes"
+msgstr "未保存的更改"
+
+msgid "No changes to save for profile '{profile}'"
+msgstr "配置文件 '{profile}' 没有要保存的更改"
+
+msgid ""
+"Save {count} modification(s) for profile '{profile}'?\n"
+"\n"
+"This will:\n"
+"1. Save changes to printer.cfg\n"
+"2. Restart Klipper\n"
+"\n"
+"Continue?"
+msgstr ""
+"保存配置文件 '{profile}' 的 {count} 处修改？\n"
+"\n"
+"这将：\n"
+"1. 保存更改到 printer.cfg 文件\n"
+"2. 重启 Klipper\n"
+"\n"
+"继续吗？"
+
+msgid "Save and Restart"
+msgstr "保存并重启"
+
+msgid "Save Mesh to Config"
+msgstr "保存网格到配置"
+
+msgid "Saving configuration and restarting Klipper..."
+msgstr "保存配置并重启Klipper中..."
+
+msgid "Save cancelled"
+msgstr "保存已取消"
+
+msgid "Error: printer.cfg not found"
+msgstr "错误：未找到 printer.cfg 文件"
+
+msgid "Failed to save configuration"
+msgstr "保存配置失败"
+
+msgid "Delete Profile"
+msgstr "删除配置文件"
+
+msgid "Tuning Settings"
+msgstr "调整设置"
+
+msgid "Please load a mesh profile first"
+msgstr "请先加载一个网格配置文件"
+
+msgid ""
+"Edit mesh point at position:\n"
+"Row: {row}, Column: {col}\n"
+"Current Z value: {current_z:.3f} mm\n"
+"\n"
+"Enter new Z value:"
+msgstr ""
+"编辑位置为：\n"
+"行：{row}，列：{col}\n"
+"当前 Z 值：{current_z:.3f} mm\n"
+"\n"
+"输入新的 Z 值："
+
+msgid "Invalid Z value. Please enter a number"
+msgstr "无效的 Z 值。请输入数字"
+
+msgid "Point modified. Click 'Save' button to make changes permanent"
+msgstr "点已修改。点击'保存'按钮使更改永久生效"
+
+msgid "No active mesh selected"
+msgstr "未选择活动的网格"
+
+msgid "Save {count} modification(s) to config file"
+msgstr "保存 {count} 处修改到配置文件"
+
+msgid "Save to config file"
+msgstr "保存到配置文件"
+
+msgid "Restarting Klipper..."
+msgstr "正在重启 Klipper..."
+
+msgid "Failed to restart Klipper. Please restart manually"
+msgstr "重启 Klipper 失败。请手动重启"
+
+msgid "Klipper restart initiated. Reconnecting..."
+msgstr "Klipper 重启已启动。正在重新连接..."
+
+msgid "Reconnected successfully"
+msgstr "重新连接成功。"
+
+msgid "OK"
+msgstr "确认"
+
+msgid "Are you sure to Calibrate?"
+msgstr "您确定要校准吗？"
+
+msgid ""
+"Are you sure you want to delete profile '{profile}'?\n"
+"\n"
+"It will be permanently deleted to the file after Klipper restarts\n"
+"\n"
+"Restart now?"
+msgstr ""
+"您确定要删除配置文件 '{profile}' 吗\n"
+"\n"
+"该文件将在 Klipper 重启后永久删除\n"
+"\n"
+"是否重启？"
+
+msgid "Configuration deleted to file. Restarting Klipper service..."
+msgstr "配置已保存至文件。正在重启Klipper服务..."
+
+msgid "Deletion of profile '{profile}' was cancelled"
+msgstr "删除配置文件 '{profile}' 的操作已被取消"
+
+msgid ""
+"Profile '{profile}' has been staged\n"
+"\n"
+"It will be permanently saved to the file after Klipper restarts\n"
+"\n"
+"Restart now?"
+msgstr ""
+"配置文件\"{profile}\"已暂存\n"
+"\n"
+"重启Klipper后永久保存至文件中\n"
+"\n"
+"是否重启？"
+
+msgid "Configuration saved to file. Restarting Klipper service..."
+msgstr "配置已保存至文件。正在重启Klipper服务..."
+
+msgid "Profile '{profile}' was not written to file. It is only stored in memory and will be lost after restart"
+msgstr "配置文件 '{profile}' 未写入。该文件仅存储在内存中，重启后将丢失"
+
 msgid "%s will be updated to version"
 msgstr "%s 将被更新为版本"
+
+msgid "No mesh has been loaded"
+msgstr "尚未加载任何网格"
+
+msgid "The upgrade is complete, Do you want to reboot the printer now?"
+msgstr "升级已经完成，您想现在重启打印机吗？"
+
+msgid "Reboot"
+msgstr "重启"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Perform a full upgrade? this update may take about 5 to 10 minutes"
+msgstr "执行完整升级？此更新可能需要约5到10分钟"
+
+msgid "Recovery to factoring setting? this update may take about 1 minutes"
+msgstr "恢复至出厂设置？此更新可能需要约1分钟"
+
+msgid "Reloading the UI? This might take about 1 minutes"
+msgstr "重新加载UI界面？这可能需要大约1分钟"
+
+msgid "Heater Bed"
+msgstr "热床"
+
+msgid "Extruder"
+msgstr "挤出头"
+
+msgid "Recovery"
+msgstr "恢复"
+
+msgid "AI Camera"
+msgstr "AI摄像头"
+
+msgid "Chamber heating"
+msgstr "腔体加热"
+
+msgid "Chamber Heater"
+msgstr "腔体"
+
+msgid "Connect to Cloud"
+msgstr "连接到云端"
 
 msgid "(default)"
 msgstr "(默认)"
@@ -61,7 +283,7 @@ msgid "Apply %s%.3f offset to Probe?"
 msgstr "将 %s%.3f 偏移量应用于探针？"
 
 msgid "Are you sure do you want to exclude the object?"
-msgstr "你确定要排除该对象吗？"
+msgstr "您确定要排除该对象吗？"
 
 msgid "Are you sure you want to run Emergency Stop?"
 msgstr "您确定要紧急停止吗？"
@@ -94,7 +316,7 @@ msgid "Bed Level"
 msgstr "热床调平"
 
 msgid "Bed Mesh"
-msgstr "床网"
+msgstr "床网校准"
 
 msgid "Grid"
 msgstr "网格"
@@ -111,11 +333,23 @@ msgstr "在 EECAN.cfg 文件中的探针（或探测）点数设置为"
 msgid "Probe count in EECAN1.cfg set to"
 msgstr "在 EECAN1.cfg 文件中的探针（或探测）点数设置为"
 
-msgid "Probe count in {filename} set to {size}.\n\nA Klipper firmware restart is required."
-msgstr "在 {filename} 文件中的探针点数设置为 {size}。\n\n需要重启 Klipper 固件。"
+msgid ""
+"Probe count in {filename} set to {size}.\n"
+"\n"
+"A Klipper firmware restart is required."
+msgstr ""
+"在 {filename} 文件中的探针点数设置为 {size}。\n"
+"\n"
+"需要重启 Klipper 固件。"
 
-msgid "Are you sure you want to set the grid to {grid_size}?\n\nA Klipper firmware restart is required."
-msgstr "您确定要将网格设置为 {grid_size} 吗？\n\n需要重启 Klipper 固件。"
+msgid ""
+"Are you sure you want to set the grid to {grid_size}?\n"
+"\n"
+"A Klipper firmware restart is required."
+msgstr ""
+"您确定要将网格设置为 {grid_size} 吗？\n"
+"\n"
+"需要重启 Klipper 固件。"
 
 msgid "2x2 Grid"
 msgstr "2x2 网格"
@@ -359,10 +593,10 @@ msgstr "隐藏的"
 msgid "Hide"
 msgstr "隐藏"
 
-msgid "Hide sensors in Temp."
+msgid "Hide sensors in Temp"
 msgstr "在温度显示中隐藏传感器"
 
-msgid "Hide temp."
+msgid "Hide temp"
 msgstr "隐藏温度"
 
 msgid "Home"
@@ -533,9 +767,7 @@ msgstr "从不"
 msgid "New"
 msgstr "新的值"
 
-msgid ""
-"Not supported for auto-detection, it needs to be configured in klipperscreen."
-"conf"
+msgid "Not supported for auto-detection, it needs to be configured in klipperscreen.conf"
 msgstr "不支持自动检测，需要在klpperscreen.conf中进行配置"
 
 msgid "Nothing selected"
@@ -826,7 +1058,6 @@ msgstr "共振校准"
 msgid "Screen Setting"
 msgstr "显示设置"
 
-
 msgid "Calibrate All"
 msgstr "全部校准"
 
@@ -868,6 +1099,21 @@ msgstr "mm/s²"
 
 msgid "mm³/s"
 msgstr "mm³/s"
+
+msgid "Reset All Statistics"
+msgstr "重置所有数据"
+
+msgid "Resetting..."
+msgstr "重置中..."
+
+msgid "Resetting statistics..."
+msgstr "重置数据中..."
+
+msgid "Statistics reset successfully!"
+msgstr "数据重置成功！"
+
+msgid "Reset failed"
+msgstr "重置失败"
 
 #~ msgid "Actions"
 #~ msgstr "控制"
